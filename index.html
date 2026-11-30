@@ -1,0 +1,272 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Self-Assessment Rubric</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a rubric grid (themes down, levels across). Selecting a box opens a side panel on wide screens, a bottom sheet on narrow ones. */
+:root {
+  --bg: #F2F5F6;
+  --surface: #FFFFFF;
+  --fg: #16242B;
+  --muted: #566A73;
+  --line: #D3DDE1;
+  --accent: #0E6A86;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E3F1F5;
+  --lv1: #DCEBF1;
+  --lv2: #9CC8D8;
+  --lv3: #0E6A86;
+  --lv1-ink: #16424F;
+  --lv2-ink: #0F3544;
+  --lv3-ink: #FFFFFF;
+  --focus: #0E6A86;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E181D; --surface: #15242B; --fg: #E5EEF1; --muted: #93A8B1; --line: #2A404A;
+    --accent: #6FC4DF; --accent-ink: #0B1A20; --accent-soft: #1A333D;
+    --lv1: #1D3843; --lv2: #2E6379; --lv3: #6FC4DF;
+    --lv1-ink: #CFE6EE; --lv2-ink: #E5F4F9; --lv3-ink: #0B1A20; --focus: #6FC4DF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E181D; --surface: #15242B; --fg: #E5EEF1; --muted: #93A8B1; --line: #2A404A;
+  --accent: #6FC4DF; --accent-ink: #0B1A20; --accent-soft: #1A333D;
+  --lv1: #1D3843; --lv2: #2E6379; --lv3: #6FC4DF;
+  --lv1-ink: #CFE6EE; --lv2-ink: #E5F4F9; --lv3-ink: #0B1A20; --focus: #6FC4DF;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; transition: margin-right .2s ease; }
+header { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; margin-bottom: 22px; }
+header > div { min-width: 0; max-width: 62ch; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; margin: 0 0 8px; text-wrap: balance; letter-spacing: -0.01em; }
+.lede { margin: 0; color: var(--muted); }
+.tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.progress { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.linkbtn { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; color: var(--fg); background: var(--surface); }
+.linkbtn:hover { border-color: var(--accent); }
+
+.grid { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.hdr, .row { display: grid; grid-template-columns: minmax(150px, 1fr) repeat(3, minmax(0, 2.2fr)); }
+.hdr { background: var(--bg); border-bottom: 1px solid var(--line); }
+.hdr > div { padding: 12px 14px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.pip { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.p1 { background: var(--lv1); box-shadow: inset 0 0 0 1.5px var(--lv2); } .p2 { background: var(--lv2); } .p3 { background: var(--lv3); }
+.band { padding: 7px 14px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+.row { border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.fw { padding: 14px; border-right: 1px solid var(--line); min-width: 0; }
+.fw b { display: block; font-family: var(--display); font-size: 1.15rem; line-height: 1.2; font-weight: 600; }
+.fw span { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.cell { text-align: left; background: var(--surface); border: 0; border-right: 1px solid var(--line); padding: 14px; cursor: pointer; min-width: 0; position: relative; font-size: 13.5px; line-height: 1.5; }
+.cell:last-child { border-right: 0; }
+.cell:hover { background: var(--accent-soft); }
+.cell .lv { display: none; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.cell .more { display: block; margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+.cell[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.cell[aria-pressed="true"] .more::before { content: "\2713\00a0 Your level \00b7 "; }
+.cell.open { box-shadow: inset 0 0 0 3px var(--accent); }
+
+/* panel */
+.scrim { display: none; }
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: 440px; max-width: 100%; background: var(--surface); border-left: 1px solid var(--line);
+  overflow-y: auto; transform: translateX(105%); transition: transform .22s ease; z-index: 20; visibility: hidden;
+  padding: 22px 22px calc(28px + env(safe-area-inset-bottom, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); box-shadow: -8px 0 24px rgba(0,0,0,.08); }
+.panel.on { transform: none; visibility: visible; }
+.panel h2 { font-family: var(--display); font-size: 1.55rem; line-height: 1.15; margin: 6px 0 0; font-weight: 600; text-wrap: balance; }
+.panel h2:focus { outline: none; }
+.crumb { font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.close { position: absolute; top: 14px; right: max(14px, env(safe-area-inset-right, 0px)); width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 18px; line-height: 1; }
+.close:hover { border-color: var(--accent); }
+.chip { display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.c-emerging { background: var(--lv1); color: var(--lv1-ink); } .c-proficient { background: var(--lv2); color: var(--lv2-ink); } .c-mastery { background: var(--lv3); color: var(--lv3-ink); }
+.sec { margin-top: 22px; }
+.sec h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+.quote { margin: 0; padding: 10px 12px; background: var(--bg); border-radius: 6px; font-size: 14px; }
+.hint { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.item { padding: 11px 0; border-top: 1px solid var(--line); min-width: 0; }
+.item:first-child { border-top: 0; }
+.item a, .item .t { font-weight: 600; color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.item .t { text-decoration: none; }
+.item a:hover { color: var(--accent); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.tag { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+.tag.core { border-color: var(--accent); color: var(--accent); }
+.desc { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+details.more-res { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 10px; }
+details.more-res summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 4px 0; }
+.foot { margin-top: 26px; font-size: 12.5px; color: var(--muted); }
+.mark { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13.5px; }
+.btn.alt { background: var(--surface); color: var(--fg); border-color: var(--line); }
+
+@media (min-width: 1100px) { body.pop .wrap { margin-right: 456px; } body.pop { padding-right: 16px; } }
+@media (min-width: 1100px) and (max-width: 1500px) { body.pop .wrap { margin-left: 0; } }
+@media (max-width: 1099px) {
+  .scrim { display: block; position: fixed; inset: 0; background: rgba(8,16,20,.45); z-index: 15; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  body.pop .scrim { opacity: 1; pointer-events: auto; }
+  .panel { top: auto; left: 0; right: 0; width: auto; max-height: 82vh; border-left: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; transform: translateY(105%);
+    padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); box-shadow: 0 -8px 24px rgba(0,0,0,.18); }
+  .panel.on { transform: none; }
+}
+@media (max-width: 820px) {
+  .hdr { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .fw { border-right: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .cell { border-right: 0; border-bottom: 1px solid var(--line); }
+  .cell:last-child { border-bottom: 0; }
+  .cell .lv { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .panel, .scrim, .wrap { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Self-Assessment Rubric</h1>
+      <p class="lede">Select the box that best describes where you are in each area. You will see professional development options matched to that area and level.</p>
+    </div>
+    <div class="tools">
+      <span class="progress" id="progress" aria-live="polite"></span>
+      <button class="linkbtn" id="clear" type="button">Clear my selections</button>
+    </div>
+  </header>
+  <main class="grid" id="grid" aria-label="Rubric"></main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="region" aria-label="Professional development recommendations"></aside>
+
+<script>
+const DATA = {"rows": [{"id": "method", "theme": "Assessment Expertise", "fw": "Assessment Method Expert", "sub": "", "cells": {"emerging": "Possesses foundational concepts of assessment design; may apply basic assessment principles under supervision.", "proficient": "Oversees assessment tools and data, plans and reports; manages assessment activities.", "mastery": "Develops and creates assessment resources, processes, and tools; possesses expertise in assessment principles and practices. Uses assessment evidence to drive institutional improvement and evidence-informed decision-making."}, "res": [[28, 0], [29, 0], [30, 0], [31, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [48, 0]]}, {"id": "narrator", "theme": "Collaboration & Communication", "fw": "Narrator / Translator", "sub": "", "cells": {"emerging": "Relies on one-way communication and may struggle to convey assessment concepts to others who lack specialized knowledge.", "proficient": "Interprets and translates assessment findings through reports, visualizations, and stakeholder-specific communications.", "mastery": "Creates compelling, evidence-based narratives and visualizations that promote understanding, action, and institutional improvement."}, "res": [[14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [21, 1], [22, 1], [23, 1], [24, 1], [27, 1], [29, 1], [5, 2], [6, 2]]}, {"id": "facilitator", "theme": "Collaboration & Communication", "fw": "Facilitator / Guide", "sub": "", "cells": {"emerging": "Participates in assessment discussions and provides limited guidance to stakeholders.", "proficient": "Facilitates assessment conversations, supports stakeholders, and assists in developing assessment plans and processes.", "mastery": "Builds institutional capacity by coaching others, fostering collaborative ownership of assessment, and developing networks of assessment leaders and champions."}, "res": [[20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [1, 2], [31, 2], [32, 2], [39, 2], [40, 2], [41, 2], [42, 2], [46, 2]]}, {"id": "political", "theme": "Leadership & Management", "fw": "Political Navigator", "sub": "", "cells": {"emerging": "Focuses on the technical aspects of assessment but may lack consideration of the political implications of their recommendations.", "proficient": "Builds productive relationships across stakeholder groups, addresses resistance constructively, and navigates competing institutional priorities.", "mastery": "Shapes organizational culture, builds trust among stakeholders, and strategically advances assessment initiatives through political and organizational influence."}, "res": [[2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [0, 1], [1, 1]]}, {"id": "visionary", "theme": "Leadership & Management", "fw": "Visionary / Believer", "sub": "", "cells": {"emerging": "Focuses on compliance and the procedural aspects of assessment rather than its potential for learning improvement.", "proficient": "Promotes assessment as a tool for learning improvement and contributes to building a culture of evidence-informed decision-making.", "mastery": "Serves as a catalyst for institutional improvement by fostering a sustainable culture of inquiry, learning, and continuous improvement."}, "res": [[0, 0], [1, 0], [5, 1], [6, 1], [12, 1], [13, 1], [19, 1], [31, 1], [32, 1], [39, 1], [40, 1], [41, 1], [42, 1], [46, 1]]}, {"id": "capacity", "theme": "Supporting Skills & Attributes", "fw": "Capacity-Building", "sub": "Professional development, resource development, stakeholder support", "cells": {"emerging": "Participates in professional development opportunities, responds appropriately to stakeholder needs, and begins developing collaborative relationships. Relies on established guidance and requires support when navigating complex situations or competing priorities.", "proficient": "Establishes productive relationships with stakeholders, contributes to capacity-building efforts, engages in ongoing professional development, and effectively manages competing priorities while supporting assessment initiatives.", "mastery": "Builds institutional capacity for assessment and improvement by mentoring others, fostering collaborative partnerships, effectively navigating complex challenges, and serving as a trusted resource who advances evidence-informed decision-making across the institution."}, "res": [[0, 0], [1, 0], [5, 0], [9, 0], [11, 0], [12, 0], [19, 0], [25, 0]]}], "resources": [{"title": "Vision: Supporting and Sustaining Strategic Change", "provider": "edX", "desc": "Support and reinforce the change vision and desired culture.", "url": "https://www.edx.org/learn/business-administration/university-of-toronto-supporting-and-sustaining-strategic-change", "types": ["self"]}, {"title": "New Leadership Academy Fellows Program", "provider": "AAC&U", "desc": "Six-month program focused on building leadership capacity.", "url": null, "types": ["inter"]}, {"title": "Unifying College and University Campuses", "provider": "AAC&U", "desc": "", "url": null, "types": ["self"]}, {"title": "Reframing Organizations by Bolman & Deal", "provider": "Book", "desc": "", "url": null, "types": ["read"]}, {"title": "Managing Conflict", "provider": "PMI", "desc": "", "url": "https://www.pmi.org/shop/us/p-/elearning/managing-conflict/el100", "types": ["self"]}, {"title": "Asking Powerful Questions", "provider": "PMI", "desc": "", "url": "https://www.pmi.org/shop/us/p-/elearning/asking-powerful-questions/el090", "types": ["self"]}, {"title": "Executive Communication & Data Leadership", "provider": "Coursera", "desc": "Build influence, clarity, and business impact through listening, writing, and data storytelling.", "url": null, "types": ["self"]}, {"title": "Personality Types at Work", "provider": "Coursera", "desc": "", "url": null, "types": ["self"]}, {"title": "Professional Skills for the Workplace", "provider": "Coursera", "desc": "Emotional and social intelligence, interpersonal skills.", "url": null, "types": ["self"]}, {"title": "Why I Have Coffee with People Who Send Me Hate Mail", "provider": "TED Talk", "desc": "", "url": null, "types": ["self"]}, {"title": "RARE Method Webinar Series", "provider": "Assessment Institute", "desc": "Free series on building collaborative, inclusive partnerships with faculty and staff in good assessment work.", "url": "https://assessmentinstitute.indianapolis.iu.edu/program/virtual-topic-sessions.html", "types": ["self"]}, {"title": "Webinar on Honoring Different Perspectives", "provider": "AAC&U", "desc": "Unifying College and University Campuses.", "url": null, "types": ["self"]}, {"title": "Forum on Transformational Leadership", "provider": "AAC&U", "desc": "Changing institutional culture.", "url": null, "types": ["inter"]}, {"title": "Understanding College and University Organization", "provider": "Book", "desc": "", "url": "https://a.co/d/bBEmhFF", "types": ["read"]}, {"title": "Dynamic Public Speaking", "provider": "Coursera", "desc": "", "url": null, "types": ["self"]}, {"title": "Analyzing and Visualizing Data with Power BI", "provider": "edX", "desc": "Beginner's guide to working with data, creating visualizations, and preparing reports and dashboards.", "url": "https://www.edx.org/learn/power-bi/davidson-college-analyzing-and-visualizing-data-with-power-bi", "types": ["self"]}, {"title": "Data Analytics Basics for Everyone", "provider": "edX", "desc": "", "url": "https://www.edx.org/learn/data-analysis/ibm-data-analytics-basics-for-everyone", "types": ["self"]}, {"title": "Storytelling and Persuading using Data and Digital Technologies", "provider": "edX", "desc": "", "url": "https://www.edx.org/learn/storytelling/the-university-of-maryland-college-park-storytelling-and-persuading-using-data-and-digital-technologies", "types": ["self"]}, {"title": "Data Representation and Visualization in Tableau", "provider": "edX", "desc": "", "url": "https://www.edx.org/learn/data-visualization/rochester-institute-of-technology-data-representation-and-visualization-in-tableau", "types": ["self"]}, {"title": "Making Evidence-Based Strategic Decisions", "provider": "edX", "desc": "", "url": "https://www.edx.org/learn/decision-making/the-university-of-maryland-college-park-making-evidence-based-strategic-decisions", "types": ["self"]}, {"title": "Strategic Leadership", "provider": "PMI", "desc": "", "url": "https://www.pmi.org/shop/us/p-/elearning/strategic-leadership/el103", "types": ["self"]}, {"title": "Team-Building and Communication", "provider": "PMI", "desc": "", "url": "https://www.projectmanagement.com/videos/956355/great-meetings-build-great-teams---a-guide-for-pms-and-agilists", "types": ["self"]}, {"title": "How Your Brain Responds to Stories and Why They’re Crucial for Leaders", "provider": "TED Talk", "desc": "", "url": null, "types": ["self"]}, {"title": "10 Ways to Have a Better Conversation", "provider": "TED Talk", "desc": "", "url": null, "types": ["self"]}, {"title": "Developing a Formal Communications Plan", "provider": "", "desc": "", "url": null, "types": ["read"]}, {"title": "Communication Skills for Dialoguing Across Difference", "provider": "edX", "desc": "", "url": "https://www.edx.org/learn/business-communications/catalyst-communication-skills-for-dialoguing-across-difference", "types": ["self"]}, {"title": "Introduction to Data Wise: A Collaborative Process to Improve Learning & Teaching", "provider": "edX", "desc": "Using data wisely to build a culture of collaborative inquiry.", "url": "https://www.edx.org/learn/teacher-training/harvard-university-introduction-to-data-wise-a-collaborative-process-to-improve-learning-teaching", "types": ["self"]}, {"title": "Data for Effective Policy Making", "provider": "edX", "desc": "Understand the relationship between data analysis and decision making.", "url": "https://www.edx.org/learn/public-policy/inter-american-development-bank-data-for-effective-policy-making", "types": ["self"]}, {"title": "Tableau Business Intelligence Analyst Professional Certificate", "provider": "Coursera", "desc": "", "url": null, "types": ["self"]}, {"title": "The Beauty of Data Visualization", "provider": "TED Talk", "desc": "", "url": null, "types": ["self"]}, {"title": "Assessment Design with AI", "provider": "edX", "desc": "Adjusting assessments in light of AI.", "url": "https://www.edx.org/learn/artificial-intelligence/the-georgia-institute-of-technology-assessment-design-with-ai", "types": ["self"]}, {"title": "Student Affairs Assessment Institute", "provider": "ACPA", "desc": "", "url": null, "types": ["conf"]}, {"title": "Assessment Institute Annual Conference", "provider": "Assessment Institute", "desc": "", "url": "https://assessmentinstitute.indianapolis.iu.edu/", "types": ["conf"]}, {"title": "Assessment Institute Pre-Conference Workshops", "provider": "Assessment Institute", "desc": "", "url": "https://assessmentinstitute.indianapolis.iu.edu/program/preinstitute-workshops.html", "types": ["conf", "inter"]}, {"title": "Assessment Update", "provider": "Assessment Institute", "desc": "Bi-monthly publication on current trends, proven approaches, promising practices, and practical advice for assessment and improvement.", "url": null, "types": ["read"]}, {"title": "AALHE Pre-Conference Workshops, such as Assessment 101", "provider": "AALHE", "desc": "", "url": "https://aalhe.memberclicks.net/2025-registration", "types": ["inter"]}, {"title": "Intersection: A Journal at the Intersection of Assessment and Learning", "provider": "AALHE", "desc": "Scholarship and professional development in assessment for learning.", "url": null, "types": ["read"]}, {"title": "AALHE Assessment Methodology Resources", "provider": "AALHE", "desc": "", "url": "https://www.aalhe.org/assessment-methodology-resources", "types": ["read"]}, {"title": "VALUE Training Webinar Series", "provider": "AAC&U", "desc": "Valid Assessment of Learning in Undergraduate Education: an authentic approach to assessment. Free four-part series.", "url": null, "types": ["self"]}, {"title": "VALUE Academy of Professional Development", "provider": "AAC&U", "desc": "Affordable webinars and workshops through the year, in person, hybrid, and virtual.", "url": "https://www.aacu.org/value/value-academy-of-professional-development", "types": ["self", "inter"]}, {"title": "Assessment Network of New York Annual Conference", "provider": "ANNY", "desc": "", "url": "https://assessmentnetworkny.wildapricot.org/events", "types": ["conf"]}, {"title": "NASPA Conferences on Student Success in Higher Education", "provider": "NASPA", "desc": "Includes an assessment track.", "url": "https://www.naspa.org/events/naspa-conferences-on-student-success-in-higher-education", "types": ["conf"]}, {"title": "Regional Accreditor Annual Conferences", "provider": "CHEA", "desc": "Regional accreditation bodies hold annual conferences with assessment sessions. Links to the list of accreditors.", "url": "https://www.chea.org/regional-accrediting-organizations-accreditor-type", "types": ["conf"]}, {"title": "Assessment Methods for Student Affairs", "provider": "Book", "desc": "", "url": "https://a.co/d/0IxANSq", "types": ["read"]}, {"title": "Assessing Student Learning", "provider": "Book", "desc": "", "url": "https://a.co/d/9WO2F0U", "types": ["read"]}, {"title": "Assessment Essentials: Planning, Implementing, and Improving Assessment in Higher Education", "provider": "Book", "desc": "", "url": "https://a.co/d/fJdI9oZ", "types": ["read"]}, {"title": "Assessment for Inclusion in Higher Education", "provider": "Book", "desc": "", "url": "https://a.co/d/bQnkpcB", "types": ["read"]}, {"title": "AALHE Annual Conference", "provider": "AALHE", "desc": "", "url": "https://www.aalhe.org/annual-conference", "types": ["conf"]}, {"title": "Assessment Works Podcast", "provider": "AALHE", "desc": "", "url": "https://www.aalhe.org/assessment-works-podcast", "types": ["self"]}]};
+const LEVELS = [
+  {key: "emerging", label: "Emerging", next: "proficient", fit: ["self", "read"],
+   why: "Self-paced courses, talks, and readings that build a foundation you can work through on your own schedule."},
+  {key: "proficient", label: "Proficient", next: "mastery", fit: ["inter", "conf"],
+   why: "Interactive courses, workshops, and conferences where you practice with peers and apply what you learn."},
+  {key: "mastery", label: "Mastery", next: null, fit: ["conf", "inter"],
+   why: "Conferences, workshops, and leadership programs where you contribute, mentor others, and extend your influence."}
+];
+const TYPE = {self: "Self-paced", inter: "Interactive", conf: "Conference", read: "Reading"};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let sel = {};
+try { sel = JSON.parse(localStorage.getItem("rubric-sel") || "{}") || {}; } catch (e) { sel = {}; }
+function save() { try { localStorage.setItem("rubric-sel", JSON.stringify(sel)); } catch (e) {} }
+let open = null, lastCell = null;
+
+function renderGrid() {
+  let h = '<div class="hdr" role="presentation"><div>Area</div>' +
+    LEVELS.map((l, i) => '<div><span class="pip p' + (i + 1) + '"></span>' + l.label + '</div>').join("") + '</div>';
+  let lastTheme = "";
+  DATA.rows.forEach((r) => {
+    if (r.theme !== lastTheme) { h += '<div class="band">' + esc(r.theme) + '</div>'; lastTheme = r.theme; }
+    h += '<div class="row"><div class="fw"><b>' + esc(r.fw) + '</b>' + (r.sub ? '<span>' + esc(r.sub) + '</span>' : '') + '</div>';
+    LEVELS.forEach((l) => {
+      const on = sel[r.id] === l.key;
+      h += '<button type="button" class="cell" data-row="' + r.id + '" data-lv="' + l.key + '" aria-pressed="' + on + '">' +
+        '<span class="lv">' + l.label + '</span>' + esc(r.cells[l.key]) + '<span class="more">See recommendations</span></button>';
+    });
+    h += '</div>';
+  });
+  $("#grid").innerHTML = h;
+  const n = Object.keys(sel).length;
+  $("#progress").textContent = n ? n + " of " + DATA.rows.length + " areas selected" : "";
+  $("#clear").hidden = !n;
+  syncOpen();
+}
+function syncOpen() {
+  document.querySelectorAll(".cell").forEach((c) => c.classList.toggle("open", !!open && c.dataset.row === open.row && c.dataset.lv === open.lv));
+}
+
+function itemHtml(res, rank) {
+  const r = DATA.resources[res];
+  const title = r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' : '<span class="t">' + esc(r.title) + '</span>';
+  const tags = r.types.map((t) => '<span class="tag">' + TYPE[t] + '</span>').join("");
+  const core = rank === 0 ? '<span class="tag core">Core to this area</span>' : '';
+  return '<li class="item">' + title + '<div class="meta">' + (r.provider ? '<span>' + esc(r.provider) + '</span>' : '') + tags + core + '</div>' +
+    (r.desc ? '<p class="desc">' + esc(r.desc) + '</p>' : '') + '</li>';
+}
+
+function renderPanel() {
+  const row = DATA.rows.find((r) => r.id === open.row);
+  const lv = LEVELS.find((l) => l.key === open.lv);
+  const next = lv.next && LEVELS.find((l) => l.key === lv.next);
+  const fit = row.res.filter(([i]) => DATA.resources[i].types.some((t) => lv.fit.includes(t)));
+  const rest = row.res.filter((x) => !fit.includes(x));
+  let h = '<button class="close" id="close" type="button" aria-label="Close recommendations">×</button>' +
+    '<div class="crumb">' + esc(row.theme) + '</div><h2 id="ptitle" tabindex="-1">' + esc(row.fw) + '</h2>' +
+    '<span class="chip c-' + lv.key + '">' + lv.label + '</span>' +
+    '<div class="sec"><h3>What this level looks like</h3><p class="quote">' + esc(row.cells[lv.key]) + '</p></div>';
+  if (next) {
+    h += '<div class="sec"><h3>Next level: ' + next.label + '</h3><p class="quote">' + esc(row.cells[next.key]) + '</p></div>';
+  } else {
+    h += '<div class="sec"><h3>Going further</h3><p class="quote">At this level, growth comes from contributing to the field and developing others. The options below put you in rooms where you can do that.</p></div>';
+  }
+  h += '<div class="sec"><h3>Recommended for ' + lv.label + '</h3>';
+  if (fit.length) {
+    h += '<p class="hint">' + esc(lv.why) + '</p><ul class="list">' + fit.map(([i, rk]) => itemHtml(i, rk)).join("") + '</ul></div>';
+  } else {
+    h += '<p class="hint">There are no ' + lv.fit.map((t) => TYPE[t].toLowerCase()).join(" or ") + ' options for this area yet. The other formats below are the best available.</p></div>';
+  }
+  if (rest.length) {
+    h += '<details class="more-res"' + (fit.length ? '' : ' open') + '><summary>' + (fit.length ? 'More options for this area (' + rest.length + ')' : 'Options for this area (' + rest.length + ')') + '</summary>' +
+      '<ul class="list">' + rest.map(([i, rk]) => itemHtml(i, rk)).join("") + '</ul></details>';
+  }
+  const picked = sel[row.id] === lv.key;
+  h += '<div class="mark"><button class="btn' + (picked ? ' alt' : '') + '" id="mark" type="button">' + (picked ? 'Clear my level for this area' : 'Mark as my level') + '</button></div>';
+  h += '<p class="foot">Resources come from your categorization spreadsheet. Matching to a level is based on format: self-paced and reading for Emerging, interactive and conferences for Proficient and Mastery.</p>';
+  const p = $("#panel");
+  p.innerHTML = h;
+  p.scrollTop = 0;
+  $("#close").onclick = closePanel;
+  $("#mark").onclick = () => {
+    if (sel[row.id] === lv.key) delete sel[row.id]; else sel[row.id] = lv.key;
+    save(); renderGrid(); renderPanel();
+  };
+}
+
+function openPanel(rowId, lvKey, cell) {
+  open = {row: rowId, lv: lvKey};
+  lastCell = cell;
+  renderPanel();
+  $("#panel").classList.add("on");
+  document.body.classList.add("pop");
+  syncOpen();
+  $("#ptitle").focus({preventScroll: true});
+}
+function closePanel() {
+  open = null;
+  $("#panel").classList.remove("on");
+  document.body.classList.remove("pop");
+  syncOpen();
+  const c = lastCell && document.querySelector('.cell[data-row="' + lastCell.dataset.row + '"][data-lv="' + lastCell.dataset.lv + '"]');
+  if (c) c.focus({preventScroll: true});
+}
+
+$("#grid").addEventListener("click", (e) => {
+  const c = e.target.closest(".cell");
+  if (!c) return;
+  if (sel[c.dataset.row] !== c.dataset.lv) { sel[c.dataset.row] = c.dataset.lv; save(); }
+  renderGrid();
+  const fresh = document.querySelector('.cell[data-row="' + c.dataset.row + '"][data-lv="' + c.dataset.lv + '"]');
+  openPanel(c.dataset.row, c.dataset.lv, fresh);
+});
+$("#scrim").addEventListener("click", closePanel);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && open) closePanel(); });
+$("#clear").addEventListener("click", () => { sel = {}; save(); if (open) closePanel(); renderGrid(); });
+
+renderGrid();
+</script>
+
+</body></html>
